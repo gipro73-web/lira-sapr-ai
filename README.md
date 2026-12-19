@@ -1,5 +1,7 @@
 # lira-sapr-ai
 
+[![tests](https://github.com/gipro73-web/lira-sapr-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/gipro73-web/lira-sapr-ai/actions/workflows/tests.yml)
+
 Как ИИ-агент может работать с **ЛИРА-САПР 2024** через её штатный программный интерфейс (COM API).
 
 Считает ЛИРА, а не языковая модель. ИИ готовит исходные данные и запускает скрипты, инженер проверяет схему и результат.
