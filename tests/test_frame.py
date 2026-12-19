@@ -44,6 +44,15 @@ class FrameTests(unittest.TestCase):
         self.assertEqual(len(rows), len(model.loads))
         self.assertTrue(all(r[1] == "0" for r in rows))
 
+    def test_matches_saved_lira_results(self):
+        folder = pathlib.Path(__file__).resolve().parent.parent / "results" / "lira"
+        self.assertEqual(check.compare_with_lira(folder), 0)
+
+    def test_comparison_notices_a_changed_load(self):
+        folder = pathlib.Path(__file__).resolve().parent.parent / "results" / "lira"
+        with mock.patch.dict(model.loads, {6: model.loads[6] + 0.1}):
+            self.assertEqual(check.compare_with_lira(folder), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
